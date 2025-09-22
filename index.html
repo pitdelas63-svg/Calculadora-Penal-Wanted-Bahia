@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wanted Bahia - Calculadora Penal</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #222;
+    }
+
+    header img {
+      width: 200px;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      margin-top: 15px;
+      color: #ffd700;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #1b1b1b;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    .inputs input {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    .crimes-container {
+      margin: 15px 0;
+      padding: 10px;
+      background: #2a2a2a;
+      border-radius: 8px;
+      min-height: 100px;
+    }
+
+    .reducao-container {
+      margin: 15px 0;
+    }
+
+    .buttons-container {
+      margin: 15px 0;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .finalizar-btn {
+      flex: 1;
+      padding: 12px;
+      background: #ffd700;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #111;
+      transition: 0.3s;
+    }
+
+    .finalizar-btn:hover {
+      background: #e6c200;
+    }
+
+    .reset-btn {
+      background: #e63946;
+      color: #fff;
+    }
+
+    .reset-btn:hover {
+      background: #c92a36;
+    }
+
+    .ficha {
+      margin-top: 20px;
+      padding: 15px;
+      background: #2a2a2a;
+      border-radius: 8px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .ficha p {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <!-- Cabeçalho com a Logo -->
+  <header>
+    <img src="https://media.discordapp.net/attachments/1403143873219264765/1419520644248506438/LOGOTIPO-WANTED-BAHIA.png?ex=68d2b7df&is=68d1665f&hm=84f71300eb320adace4da8b83c70315941b9515f4849539a63526136dc089863&=&format=webp&quality=lossless&width=656&height=656" 
+         alt="Logo Wanted Bahia">
+    <h1>📊 Wanted Bahia - Calculadora Penal</h1>
+  </header>
+
+  <div class="container">
+    <!-- Inputs -->
+    <div class="inputs">
+      <input type="text" id="nome-acusado-input" placeholder="👨‍⚖️ Nome do Acusado">
+      <input type="text" id="passaporte-acusado-input" placeholder="🆔 Passaporte do Acusado">
+      <input type="text" id="fianca-input" placeholder="💰 Fiança Paga">
+      <input type="text" id="prisao-input" placeholder="⚖️ Prisão feita por">
+      <input type="text" id="policiais-input" placeholder="👮👮‍♀️ Policiais Envolvidos">
+      <input type="text" id="advogado-input" placeholder="⚖️ Advogado Envolvido">
+    </div>
+
+    <!-- Crimes -->
+    <h2>📋 Seleção de Crimes</h2>
+    <div class="crimes-container" id="crimes-container">
+      <!-- Botões de crimes via script.js -->
+    </div>
+
+    <!-- Redução -->
+    <div class="reducao-container">
+      <label for="reducao">📉 Redução da Pena:</label>
+      <select id="reducao">
+        <option value="0">Sem redução</option>
+        <option value="10">10%</option>
+        <option value="20">20%</option>
+        <option value="30">30%</option>
+        <option value="40">40%</option>
+        <option value="50">50%</option>
+        <option value="60">60%</option>
+        <option value="70">70%</option>
+        <option value="80">80%</option>
+        <option value="90">90%</option>
+        <option value="100">100%</option>
+      </select>
+    </div>
+
+    <!-- Botões -->
+    <div class="buttons-container">
+      <button class="finalizar-btn" id="calcular-btn">🧾 Calcular Ficha</button>
+      <button class="finalizar-btn" id="copiar-btn">📋 Copiar Ficha</button>
+      <button class="finalizar-btn reset-btn" id="resetar-btn">🔄 Resetar Ficha</button>
+    </div>
+
+    <!-- Ficha -->
+    <h2>📝 Ficha Criminal</h2>
+    <div class="ficha" id="ficha">
+      <p>🦹‍♂️ Nome do Acusado: <span id="nome-acusado"></span></p>
+      <p>🆔 Passaporte do Acusado: <span id="passaporte-acusado"></span></p>
+      <p>⏲️ Total da Pena: <span id="total-pena"></span></p>
+      <p>📉 Redução Aplicada: <span id="reducoes"></span></p>
+      <p>📅⚖️ Pena Final: <span id="pena-reduzida"></span></p>
+      <p>💵 Total de Multa: <span id="total-multa"></span></p>
+      <p>💵 Valor da Fiança Total: <span id="valor-fianca"></span></p>
+      <p>⚖️ Crimes Cometidos: <span id="crimes-cometidos"></span></p>
+      <p>💰 Fiança Paga: <span id="fianca-paga"></span></p>
+      <p>👮🔒 Prisão feita por: <span id="prisao-por"></span></p>
+      <p>👮👮‍♀️ Policiais Envolvidos: <span id="policiais"></span></p>
+      <p>⚖️ Advogado Envolvido: <span id="advogado"></span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
